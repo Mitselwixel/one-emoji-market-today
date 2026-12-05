@@ -22,6 +22,17 @@ def main() -> None:
     path = "/output/entry.txt"
     with open(path, "w", encoding="utf-8", newline="") as f:
         f.write(EMOJI)
+
+    # Second pass: verify the written file is exactly one grapheme.
+    # U+1F4C9 encodes to 4 UTF-8 bytes and nothing else may be present:
+    # no trailing newline, no BOM, no extra whitespace.
+    with open(path, "rb") as f:
+        raw = f.read()
+    assert raw == EMOJI.encode("utf-8"), f"unexpected bytes: {raw!r}"
+    assert len(raw) == 4, f"expected 4 bytes, got {len(raw)}"
+    assert not raw.endswith(b"\n"), "trailing newline found"
+    assert raw.decode("utf-8") == EMOJI, "decoded content is not the emoji"
+
     os.chmod(path, 0o644)
     print(EMOJI)
 

@@ -16,7 +16,7 @@ Sabtu 5 Desember 2026: Bitcoin flash-crash ~17% dalam sehari ke ~$42.000 — ter
 python3 main.py
 ```
 
-Perintah itu menulis tepat satu emoji 📉 (satu code point, tanpa trailing newline) ke `/output/entry.txt`.
+Perintah itu menulis tepat satu emoji 📉 (satu code point, tanpa trailing newline) ke `/output/entry.txt`. Setelah menulis, `main.py` membaca kembali file tersebut dan memverifikasi byte-nya: tepat 4 byte UTF-8, sama persis dengan U+1F4C9, tanpa newline di akhir — pass kedua yang menjamin output tidak pernah mengandung karakter lain.
 
 ---
 
